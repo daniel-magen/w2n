@@ -45,6 +45,16 @@ class TestW2N(unittest.TestCase):
             w2n.word_to_num('one million one thousand point five'),
             1001000.5,
         )
+        self.assertEqual(w2n.word_to_num('three point nine seven'), 3.97)
+        self.assertEqual(w2n.word_to_num('two point seven eight'), 2.78)
+        self.assertEqual(w2n.word_to_num('one point eight six'), 1.86)
+        self.assertEqual(w2n.word_to_num('two point seven two'), 2.72)
+        self.assertEqual(w2n.word_to_num('one point eight four'), 1.84)
+        self.assertEqual(w2n.word_to_num('two point two eight'), 2.28)
+        self.assertEqual(w2n.word_to_num('two point four seven'), 2.47)
+        self.assertEqual(w2n.word_to_num('one point five nine'), 1.59)
+        self.assertEqual(w2n.word_to_num('two point zero zero five'), 2.005)
+        self.assertEqual(w2n.word_to_num('two point nineteen'), 2)
 
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
