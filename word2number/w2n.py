@@ -37,6 +37,8 @@ american_number_system = {
     'point': '.'
 }
 
+scale_words = ['thousand', 'million', 'billion']
+
 decimal_words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
 
 """
@@ -167,49 +169,30 @@ def word_to_num(number_sentence):
         clean_decimal_numbers = clean_numbers[clean_numbers.index('point')+1:]
         clean_numbers = clean_numbers[:clean_numbers.index('point')]
 
-    billion_index = clean_numbers.index('billion') if 'billion' in clean_numbers else -1
-    million_index = clean_numbers.index('million') if 'million' in clean_numbers else -1
-    thousand_index = clean_numbers.index('thousand') if 'thousand' in clean_numbers else -1
-
-    if (thousand_index > -1 and (thousand_index < million_index or thousand_index < billion_index)) or (million_index>-1 and million_index < billion_index):
-        raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
-
     total_sum = 0  # storing the number to be returned
+    group = []  # number words since the last scale word (thousand, million...)
+    last_scale = None
 
-    if len(clean_numbers) > 0:
-        # hack for now, better way TODO
-        if len(clean_numbers) == 1:
-                total_sum += american_number_system[clean_numbers[0]]
-
-        else:
-            if billion_index > -1:
-                billion_multiplier = number_formation(clean_numbers[0:billion_index])
-                total_sum += billion_multiplier * 1000000000
-
-            if million_index > -1:
-                if billion_index > -1:
-                    million_multiplier = number_formation(clean_numbers[billion_index+1:million_index])
-                else:
-                    million_multiplier = number_formation(clean_numbers[0:million_index])
-                total_sum += million_multiplier * 1000000
-
-            if thousand_index > -1:
-                if million_index > -1:
-                    thousand_multiplier = number_formation(clean_numbers[million_index+1:thousand_index])
-                elif billion_index > -1 and million_index == -1:
-                    thousand_multiplier = number_formation(clean_numbers[billion_index+1:thousand_index])
-                else:
-                    thousand_multiplier = number_formation(clean_numbers[0:thousand_index])
-                total_sum += thousand_multiplier * 1000
-
-            last_scale_index = max(thousand_index, million_index, billion_index)
-            if last_scale_index == -1:
-                hundreds = number_formation(clean_numbers)
-            elif last_scale_index != len(clean_numbers) - 1:
-                hundreds = number_formation(clean_numbers[last_scale_index + 1:])
+    for word in clean_numbers:
+        if word in scale_words:
+            scale = american_number_system[word]
+            # scale words must get smaller: "two million three thousand"
+            if last_scale is not None and scale >= last_scale:
+                raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
+            if group:
+                multiplier = number_formation(group)
+            elif last_scale is None:
+                multiplier = 1  # a leading scale word, as in "thousand and five"
             else:
-                hundreds = 0
-            total_sum += hundreds
+                raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
+            total_sum += multiplier * scale
+            group = []
+            last_scale = scale
+        else:
+            group.append(word)
+
+    if group:
+        total_sum += number_formation(group)
 
     # adding decimal part to total_sum (if exists)
     if len(clean_decimal_numbers) > 0:

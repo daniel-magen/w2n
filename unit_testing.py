@@ -56,6 +56,23 @@ class TestW2N(unittest.TestCase):
         self.assertEqual(w2n.word_to_num('two point zero zero five'), 2.005)
         self.assertEqual(w2n.word_to_num('two point nineteen'), 2)
 
+    def test_leading_scale_word(self):
+        # cases from PR #82 by Dawshane Jerrynass Djie-Edze
+        self.assertEqual(w2n.word_to_num("thousand and five"), 1005)
+        self.assertEqual(w2n.word_to_num("thousand twenty"), 1020)
+        self.assertEqual(w2n.word_to_num("million and ten"), 1000010)
+        self.assertEqual(w2n.word_to_num("billion and one"), 1000000001)
+        self.assertEqual(w2n.word_to_num("million two thousand and fifty"), 1002050)
+        self.assertEqual(w2n.word_to_num("thousand point five"), 1000.5)
+        self.assertEqual(w2n.word_to_num("million point zero five"), 1000000.05)
+
+    def test_bad_scale_order_is_value_error(self):
+        self.assertRaises(ValueError, w2n.word_to_num, "million billion")
+        self.assertRaises(ValueError, w2n.word_to_num, "one billion million")
+        self.assertRaises(ValueError, w2n.word_to_num, "")
+        self.assertRaises(ValueError, w2n.word_to_num, "   ")
+        self.assertRaises(ValueError, w2n.word_to_num, "random text with no numbers")
+
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
         self.assertRaises(ValueError, w2n.word_to_num, '-')
