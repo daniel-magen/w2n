@@ -94,8 +94,25 @@ return value: integer
 """
 
 
+def _check_below_hundred(numbers):
+    # allowed: nothing, one word ("seven", "fifteen", "forty"),
+    # or a tens word and a unit word ("forty two")
+    if len(numbers) <= 1:
+        return
+    if len(numbers) == 2 and numbers[0] >= 20 and numbers[0] % 10 == 0 and 1 <= numbers[1] <= 9:
+        return
+    raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
+
+
 def number_formation(number_words):
     numbers = [american_number_system[word] for word in number_words]
+    if numbers.count(100) > 1 or (0 in numbers and len(numbers) > 1):
+        raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
+    if 100 in numbers:
+        _check_below_hundred(numbers[:numbers.index(100)])
+        _check_below_hundred(numbers[numbers.index(100) + 1:])
+    else:
+        _check_below_hundred(numbers)
     if 100 in numbers:
         hundred_index = numbers.index(100)
         hundreds = sum(numbers[:hundred_index]) or 1  # "hundred" alone means one hundred

@@ -103,6 +103,19 @@ class TestW2N(unittest.TestCase):
         self.assertEqual(w2n.word_to_num("five negative reviews"), 5)
         self.assertRaises(ValueError, w2n.word_to_num, "minus")
 
+    def test_nonsense_is_rejected(self):
+        # these used to return made-up numbers (5, 10, 180, 10000, 201, 120, 25)
+        for text in ["one two three", "five five", "ninety ninety",
+                     "hundred hundred", "one hundred one hundred",
+                     "five four hundred", "five twenty", "zero five",
+                     "twenty thirty thousand", "nineteen eighty four"]:
+            self.assertRaises(ValueError, w2n.word_to_num, text)
+        # still fine
+        self.assertEqual(w2n.word_to_num("zero"), 0)
+        self.assertEqual(w2n.word_to_num("zero point five"), 0.5)
+        self.assertEqual(w2n.word_to_num("a hundred"), 100)
+        self.assertEqual(w2n.word_to_num("ninety nine hundred"), 9900)
+
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
         self.assertRaises(ValueError, w2n.word_to_num, '-')
