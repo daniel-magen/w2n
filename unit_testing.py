@@ -166,6 +166,11 @@ class TestW2N(unittest.TestCase):
         self.assertRaises(ValueError, w2n.word_to_num, "1.2345 thousand point five")
         self.assertRaises(ValueError, w2n.word_to_num, "2,3,4,5")
 
+    def test_package_level_import(self):
+        # issues #49 and #64: "import word2number" then word2number.word_to_num
+        import word2number
+        self.assertEqual(word2number.word_to_num("forty two"), 42)
+
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
         self.assertRaises(ValueError, w2n.word_to_num, '-')
