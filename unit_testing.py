@@ -73,6 +73,17 @@ class TestW2N(unittest.TestCase):
         self.assertRaises(ValueError, w2n.word_to_num, "   ")
         self.assertRaises(ValueError, w2n.word_to_num, "random text with no numbers")
 
+    def test_hundreds(self):
+        self.assertEqual(w2n.word_to_num("twenty five hundred"), 2500)
+        self.assertEqual(w2n.word_to_num("twenty one hundred"), 2100)
+        self.assertEqual(w2n.word_to_num("nineteen hundred and eighty four"), 1984)
+        self.assertEqual(w2n.word_to_num("twelve hundred"), 1200)
+        self.assertEqual(w2n.word_to_num("twenty five hundred thousand"), 2500000)
+        self.assertEqual(w2n.word_to_num("hundred and five"), 105)
+        self.assertEqual(w2n.word_to_num("hundred twenty five"), 125)
+        self.assertEqual(w2n.word_to_num("hundred and five point two"), 105.2)
+        self.assertEqual(w2n.word_to_num("billion and one hundred"), 1000000100)
+
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
         self.assertRaises(ValueError, w2n.word_to_num, '-')

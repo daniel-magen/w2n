@@ -83,6 +83,8 @@ indian_number_system = {
 
 """
 function to form numeric multipliers for million, billion, thousand etc.
+Words before "hundred" are added up and multiplied by 100, so
+"twenty five hundred" is 2500 and "one hundred and five" is 105.
 
 input: list of strings
 return value: integer
@@ -90,20 +92,12 @@ return value: integer
 
 
 def number_formation(number_words):
-    numbers = []
-    for number_word in number_words:
-        numbers.append(american_number_system[number_word])
-    if len(numbers) == 4:
-        return (numbers[0] * numbers[1]) + numbers[2] + numbers[3]
-    elif len(numbers) == 3:
-        return numbers[0] * numbers[1] + numbers[2]
-    elif len(numbers) == 2:
-        if 100 in numbers:
-            return numbers[0] * numbers[1]
-        else:
-            return numbers[0] + numbers[1]
-    else:
-        return numbers[0]
+    numbers = [american_number_system[word] for word in number_words]
+    if 100 in numbers:
+        hundred_index = numbers.index(100)
+        hundreds = sum(numbers[:hundred_index]) or 1  # "hundred" alone means one hundred
+        return hundreds * 100 + sum(numbers[hundred_index + 1:])
+    return sum(numbers)
 
 
 """
