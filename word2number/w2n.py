@@ -182,6 +182,17 @@ def word_to_num(number_sentence: str) -> Union[int, float]:
         clean_decimal_numbers = clean_numbers[clean_numbers.index('point')+1:]
         clean_numbers = clean_numbers[:clean_numbers.index('point')]
 
+    # "four point nine million": the decimal belongs to the scale word after it
+    scales_after_point = [word for word in clean_decimal_numbers if word in scale_words]
+    if scales_after_point:
+        scale_index = clean_decimal_numbers.index(scales_after_point[0])
+        decimal_digits = _decimal_digits(clean_decimal_numbers[:scale_index])
+        if not decimal_digits or any(word in scale_words for word in clean_numbers):
+            raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
+        whole = number_formation(clean_numbers) if clean_numbers else 0
+        clean_numbers = ['{}.{}'.format(whole, decimal_digits)] + clean_decimal_numbers[scale_index:]
+        clean_decimal_numbers = []
+
     total: Union[int, Decimal] = 0  # storing the number to be returned
     group: List[str] = []  # number words since the last scale word (thousand, million...)
     last_scale: Optional[int] = None

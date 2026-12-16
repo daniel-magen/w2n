@@ -93,6 +93,20 @@ class TestW2N(unittest.TestCase):
         self.assertRaises(ValueError, w2n.word_to_num, "one trillion two trillion")
         self.assertRaises(ValueError, w2n.word_to_num, "one billion one trillion")
 
+    def test_decimal_before_scale_word(self):
+        # these gave 4, 2, 0 and 1 because the part after "point" was dropped
+        self.assertEqual(w2n.word_to_num("four point nine million"), 4900000)
+        self.assertEqual(w2n.word_to_num("two point five billion"), 2500000000)
+        self.assertEqual(w2n.word_to_num("point five million"), 500000)
+        self.assertEqual(w2n.word_to_num("one point two three four five thousand"), 1234.5)
+        self.assertEqual(w2n.word_to_num("minus three point five thousand"), -3500)
+        self.assertEqual(w2n.word_to_num("one point five million two hundred thousand"), 1700000)
+        self.assertEqual(w2n.word_to_num("twenty one point zero five crore"), 210500000)
+        self.assertRaises(ValueError, w2n.word_to_num, "two point million")
+        self.assertRaises(ValueError, w2n.word_to_num, "one thousand point five million")
+        self.assertRaises(ValueError, w2n.word_to_num, "two point five million point three")
+        self.assertRaises(ValueError, w2n.word_to_num, "one point two three four five six thousand point five")
+
     def test_quadrillion(self):
         # issue #21
         self.assertEqual(w2n.word_to_num("one quadrillion two hundred thirty four trillion one hundred twenty three billion four hundred twelve million three hundred forty one thousand two hundred thirty four"), 1234123412341234)
