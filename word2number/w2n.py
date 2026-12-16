@@ -34,10 +34,11 @@ american_number_system = {
     'thousand': 1000,
     'million': 1000000,
     'billion': 1000000000,
+    'trillion': 1000000000000,
     'point': '.'
 }
 
-scale_words = ['thousand', 'million', 'billion']
+scale_words = ['thousand', 'million', 'billion', 'trillion']
 
 decimal_words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
 
@@ -154,8 +155,8 @@ def word_to_num(number_sentence):
     if len(clean_numbers) == 0:
         raise ValueError("No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)") 
 
-    # Error if user enters million,billion, thousand or decimal point twice
-    if clean_numbers.count('thousand') > 1 or clean_numbers.count('million') > 1 or clean_numbers.count('billion') > 1 or clean_numbers.count('point')> 1:
+    # Error if user enters thousand, million, billion, trillion or decimal point twice
+    if clean_numbers.count('thousand') > 1 or clean_numbers.count('million') > 1 or clean_numbers.count('billion') > 1 or clean_numbers.count('trillion') > 1 or clean_numbers.count('point')> 1:
         raise ValueError("Redundant number word! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
 
     # separate decimal part of number (if exists)

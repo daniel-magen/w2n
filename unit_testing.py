@@ -84,6 +84,14 @@ class TestW2N(unittest.TestCase):
         self.assertEqual(w2n.word_to_num("hundred and five point two"), 105.2)
         self.assertEqual(w2n.word_to_num("billion and one hundred"), 1000000100)
 
+    def test_trillion(self):
+        self.assertEqual(w2n.word_to_num("one trillion"), 1000000000000)
+        self.assertEqual(w2n.word_to_num("trillion"), 1000000000000)
+        self.assertEqual(w2n.word_to_num("two trillion three billion"), 2003000000000)
+        self.assertEqual(w2n.word_to_num("nine hundred ninety nine trillion nine hundred ninety nine billion nine hundred ninety nine million nine hundred ninety nine thousand nine hundred ninety nine"), 999999999999999)
+        self.assertRaises(ValueError, w2n.word_to_num, "one trillion two trillion")
+        self.assertRaises(ValueError, w2n.word_to_num, "one billion one trillion")
+
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
         self.assertRaises(ValueError, w2n.word_to_num, '-')
