@@ -1,8 +1,9 @@
 # Word to Number
 
 This is a Python module to convert number words (eg. twenty one) to numeric digits (21).
-It works for numbers up to the trillions (999,999,999,999,999), negative numbers
-("minus five") and decimals ("two point three").
+It works for numbers up to the quadrillions, the Indian lakh and crore, negative
+numbers ("minus five"), decimals ("two point three") and numerals mixed with scale
+words ("9.7 million").
 Below is the installation, usage and other details of this module.
 
 ## Installation
@@ -29,6 +30,14 @@ Then you can use the **word_to_num** method to convert a number-word to numeric 
 -5
 >>> w2n.word_to_num("two point three")
 2.3
+>>> w2n.word_to_num("9.7 million")
+9700000
+>>> w2n.word_to_num("two point five billion")
+2500000000
+>>> w2n.word_to_num("twenty five lakh")
+2500000
+>>> w2n.word_to_num("Twenty three.")
+23
 >>> w2n.word_to_num("112")
 112
 >>> w2n.word_to_num("one hundred thirty-five")
