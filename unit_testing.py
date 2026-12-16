@@ -128,6 +128,28 @@ class TestW2N(unittest.TestCase):
         # a list of numbers is still not one number
         self.assertRaises(ValueError, w2n.word_to_num, "four, seven, twelve, three")
 
+    def test_numerals_with_words(self):
+        # issues #3, #22 and #79
+        self.assertEqual(w2n.word_to_num("20 million"), 20000000)
+        self.assertEqual(w2n.word_to_num("9.7 million"), 9700000)
+        self.assertEqual(w2n.word_to_num("4 thousand"), 4000)
+        self.assertEqual(w2n.word_to_num("2 hundred"), 200)
+        self.assertEqual(w2n.word_to_num("2 hundred and five"), 205)
+        self.assertEqual(w2n.word_to_num("1.5 thousand"), 1500)
+        self.assertEqual(w2n.word_to_num("1.25 thousand"), 1250)
+        self.assertEqual(w2n.word_to_num("1.5 thousand point five"), 1500.5)
+        self.assertEqual(w2n.word_to_num("2.5 billion"), 2500000000)
+        self.assertEqual(w2n.word_to_num("3 million 2 hundred thousand"), 3200000)
+        self.assertEqual(w2n.word_to_num("minus 5 thousand"), -5000)
+        self.assertEqual(w2n.word_to_num("1.2345 thousand"), 1234.5)
+        self.assertEqual(w2n.word_to_num("Chapter 7, two hundred"), 200)
+        self.assertEqual(w2n.word_to_num("-20"), -20)
+        self.assertEqual(w2n.word_to_num("2,345"), 2345)
+        self.assertEqual(w2n.word_to_num("1,000,000"), 1000000)
+        self.assertRaises(ValueError, w2n.word_to_num, "twenty 5 hundred")
+        self.assertRaises(ValueError, w2n.word_to_num, "1.2345 thousand point five")
+        self.assertRaises(ValueError, w2n.word_to_num, "2,3,4,5")
+
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
         self.assertRaises(ValueError, w2n.word_to_num, '-')

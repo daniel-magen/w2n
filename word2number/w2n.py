@@ -1,4 +1,5 @@
 import re
+from decimal import Decimal
 from typing import Any, Dict, List, Optional, Union
 
 
@@ -121,6 +122,28 @@ def number_formation(number_words: List[str]) -> int:
     return sum(numbers)
 
 
+def _is_numeral(word: str) -> bool:
+    return word[0].isdigit()
+
+
+def _group_value(group: List[str]) -> Union[int, Decimal]:
+    # a group may start with a numeral, as in "20 million", "9.7 million"
+    # or "2 hundred and five"; anywhere else a numeral is an error
+    if not any(_is_numeral(word) for word in group):
+        return number_formation(group)
+    rest = group[1:]
+    if _is_numeral(group[0]) and not any(_is_numeral(word) for word in rest):
+        value = Decimal(group[0])
+        if not rest:
+            return value
+        if rest[0] == 'hundred':
+            below: List[int] = [american_number_system[word] for word in rest[1:]]
+            if 100 not in below and 0 not in below:
+                _check_below_hundred(below)
+                return value * 100 + sum(below)
+    raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
+
+
 """
 function to convert post decimal digit words to numerial digits
 input: list of strings
@@ -155,8 +178,10 @@ def word_to_num(number_sentence: str) -> Union[int, float]:
     if not isinstance(number_sentence, str):
         raise ValueError("Type of input is not string! Please enter a valid number word (eg. \'two million twenty three thousand and forty nine\')")
 
-    if number_sentence.strip().isdigit():  # return the number if user enters a number string
-        return int(number_sentence)
+    # return the number if user enters a number string, like "112", "-20" or "2,345"
+    stripped = number_sentence.strip()
+    if re.fullmatch(r"[+-]?(\d{1,3}(,\d{3})+|\d+)", stripped):
+        return int(stripped.replace(',', ''))
 
     number_sentence = number_sentence.lower()  # converting input to lowercase
 
@@ -169,9 +194,12 @@ def word_to_num(number_sentence: str) -> Union[int, float]:
 
     # removing and, & etc.
     sign = 1
-    for word in split_words:
+    for index, word in enumerate(split_words):
+        next_word = split_words[index + 1] if index + 1 < len(split_words) else ''
         if word in american_number_system:
             clean_numbers.append(word)
+        elif _is_numeral(word) and (next_word == 'hundred' or next_word in scale_words):
+            clean_numbers.append(word)  # "20 million", "9.7 million", "2 hundred"
         elif word in negative_words and not clean_numbers:
             sign = -1  # "minus five", "negative two point five"
 
@@ -188,7 +216,7 @@ def word_to_num(number_sentence: str) -> Union[int, float]:
         clean_decimal_numbers = clean_numbers[clean_numbers.index('point')+1:]
         clean_numbers = clean_numbers[:clean_numbers.index('point')]
 
-    total_sum: Union[int, float] = 0  # storing the number to be returned
+    total: Union[int, Decimal] = 0  # storing the number to be returned
     group: List[str] = []  # number words since the last scale word (thousand, million...)
     last_scale: Optional[int] = None
 
@@ -199,19 +227,30 @@ def word_to_num(number_sentence: str) -> Union[int, float]:
             if last_scale is not None and scale >= last_scale:
                 raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
             if group:
-                multiplier = number_formation(group)
+                multiplier: Union[int, Decimal] = _group_value(group)
             elif last_scale is None:
                 multiplier = 1  # a leading scale word, as in "thousand and five"
             else:
                 raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
-            total_sum += multiplier * scale
+            total += multiplier * scale
             group = []
             last_scale = scale
         else:
             group.append(word)
 
     if group:
-        total_sum += number_formation(group)
+        total += _group_value(group)
+
+    total_sum: Union[int, float]
+    if isinstance(total, Decimal):  # a numeral such as "9.7" was used
+        if total == total.to_integral_value():
+            total_sum = int(total)
+        elif clean_decimal_numbers:
+            raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
+        else:
+            total_sum = float(total)
+    else:
+        total_sum = total
 
     # adding decimal part to total_sum (if exists)
     if len(clean_decimal_numbers) > 0:
