@@ -37,54 +37,18 @@ american_number_system: Dict[str, Any] = {
     'million': 1000000,
     'billion': 1000000000,
     'trillion': 1000000000000,
+    'quadrillion': 1000000000000000,
+    'lakh': 100000,  # Indian numbering: one lakh is 100,000
+    'lac': 100000,
+    'crore': 10000000,  # one crore is 10,000,000
     'point': '.'
 }
 
-scale_words = ['thousand', 'million', 'billion', 'trillion']
+scale_words = ['thousand', 'lakh', 'lac', 'million', 'crore', 'billion', 'trillion', 'quadrillion']
 
 negative_words = ['minus', 'negative']
 
 decimal_words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
-
-"""
-#TODO
-indian_number_system = {
-    'zero': 0,
-    'one': 1,
-    'two': 2,
-    'three': 3,
-    'four': 4,
-    'five': 5,
-    'six': 6,
-    'seven': 7,
-    'eight': 8,
-    'nine': 9,
-    'ten': 10,
-    'eleven': 11,
-    'twelve': 12,
-    'thirteen': 13,
-    'fourteen': 14,
-    'fifteen': 15,
-    'sixteen': 16,
-    'seventeen': 17,
-    'eighteen': 18,
-    'nineteen': 19,
-    'twenty': 20,
-    'thirty': 30,
-    'forty': 40,
-    'fifty': 50,
-    'sixty': 60,
-    'seventy': 70,
-    'eighty': 80,
-    'ninety': 90,
-    'hundred': 100,
-    'thousand': 1000,
-    'lac': 100000,
-    'lakh': 100000,
-    'crore': 10000000
-}
-"""
-
 
 """
 function to form numeric multipliers for million, billion, thousand etc.
@@ -207,8 +171,8 @@ def word_to_num(number_sentence: str) -> Union[int, float]:
     if len(clean_numbers) == 0:
         raise ValueError("No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)") 
 
-    # Error if user enters thousand, million, billion, trillion or decimal point twice
-    if clean_numbers.count('thousand') > 1 or clean_numbers.count('million') > 1 or clean_numbers.count('billion') > 1 or clean_numbers.count('trillion') > 1 or clean_numbers.count('point')> 1:
+    # Error if user enters a scale word (thousand, million...) or decimal point twice
+    if any(clean_numbers.count(word) > 1 for word in scale_words + ['point']):
         raise ValueError("Redundant number word! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
 
     # separate decimal part of number (if exists)

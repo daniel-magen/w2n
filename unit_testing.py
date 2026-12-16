@@ -93,6 +93,22 @@ class TestW2N(unittest.TestCase):
         self.assertRaises(ValueError, w2n.word_to_num, "one trillion two trillion")
         self.assertRaises(ValueError, w2n.word_to_num, "one billion one trillion")
 
+    def test_quadrillion(self):
+        # issue #21
+        self.assertEqual(w2n.word_to_num("one quadrillion two hundred thirty four trillion one hundred twenty three billion four hundred twelve million three hundred forty one thousand two hundred thirty four"), 1234123412341234)
+        self.assertEqual(w2n.word_to_num("quadrillion"), 10 ** 15)
+        self.assertRaises(ValueError, w2n.word_to_num, "one trillion one quadrillion")
+
+    def test_indian_numbering(self):
+        # issue #32
+        self.assertEqual(w2n.word_to_num("one lakh"), 100000)
+        self.assertEqual(w2n.word_to_num("twenty five lakh"), 2500000)
+        self.assertEqual(w2n.word_to_num("one crore twenty lakh thirty thousand"), 12030000)
+        self.assertEqual(w2n.word_to_num("five lac two thousand and one"), 502001)
+        self.assertEqual(w2n.word_to_num("1.5 crore"), 15000000)
+        self.assertRaises(ValueError, w2n.word_to_num, "one lakh one crore")
+        self.assertRaises(ValueError, w2n.word_to_num, "one lakh two lakh")
+
     def test_minus_and_negative(self):
         self.assertEqual(w2n.word_to_num("minus five"), -5)
         self.assertEqual(w2n.word_to_num("negative twenty"), -20)
