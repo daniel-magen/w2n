@@ -1,7 +1,7 @@
-from __future__ import print_function
+from typing import Any, Dict, List, Optional, Union
 
 
-american_number_system = {
+american_number_system: Dict[str, Any] = {
     'zero': 0,
     'one': 1,
     'two': 2,
@@ -94,7 +94,7 @@ return value: integer
 """
 
 
-def _check_below_hundred(numbers):
+def _check_below_hundred(numbers: List[int]) -> None:
     # allowed: nothing, one word ("seven", "fifteen", "forty"),
     # or a tens word and a unit word ("forty two")
     if len(numbers) <= 1:
@@ -104,8 +104,8 @@ def _check_below_hundred(numbers):
     raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
 
 
-def number_formation(number_words):
-    numbers = [american_number_system[word] for word in number_words]
+def number_formation(number_words: List[str]) -> int:
+    numbers: List[int] = [american_number_system[word] for word in number_words]
     if numbers.count(100) > 1 or (0 in numbers and len(numbers) > 1):
         raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")
     if 100 in numbers:
@@ -127,7 +127,7 @@ output: double
 """
 
 
-def _decimal_digits(decimal_digit_words):
+def _decimal_digits(decimal_digit_words: List[str]) -> Optional[str]:
     decimal_number_str = []
     for dec_word in decimal_digit_words:
         if dec_word not in decimal_words:
@@ -136,7 +136,7 @@ def _decimal_digits(decimal_digit_words):
     return ''.join(decimal_number_str)
 
 
-def get_decimal_sum(decimal_digit_words):
+def get_decimal_sum(decimal_digit_words: List[str]) -> float:
     digits = _decimal_digits(decimal_digit_words)
     if digits is None:
         return 0
@@ -150,15 +150,15 @@ output: int or double or None
 """
 
 
-def word_to_num(number_sentence):
-    if type(number_sentence) is not str:
+def word_to_num(number_sentence: str) -> Union[int, float]:
+    if not isinstance(number_sentence, str):
         raise ValueError("Type of input is not string! Please enter a valid number word (eg. \'two million twenty three thousand and forty nine\')")
+
+    if number_sentence.strip().isdigit():  # return the number if user enters a number string
+        return int(number_sentence)
 
     number_sentence = number_sentence.replace('-', ' ')
     number_sentence = number_sentence.lower()  # converting input to lowercase
-
-    if(number_sentence.isdigit()):  # return the number if user enters a number string
-        return int(number_sentence)
 
     split_words = number_sentence.strip().split()  # strip extra spaces and split sentence into words
 
@@ -186,13 +186,13 @@ def word_to_num(number_sentence):
         clean_decimal_numbers = clean_numbers[clean_numbers.index('point')+1:]
         clean_numbers = clean_numbers[:clean_numbers.index('point')]
 
-    total_sum = 0  # storing the number to be returned
-    group = []  # number words since the last scale word (thousand, million...)
-    last_scale = None
+    total_sum: Union[int, float] = 0  # storing the number to be returned
+    group: List[str] = []  # number words since the last scale word (thousand, million...)
+    last_scale: Optional[int] = None
 
     for word in clean_numbers:
         if word in scale_words:
-            scale = american_number_system[word]
+            scale: int = american_number_system[word]
             # scale words must get smaller: "two million three thousand"
             if last_scale is not None and scale >= last_scale:
                 raise ValueError("Malformed number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)")

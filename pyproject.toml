@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "word2number"
+version = "1.2.0"
+description = "Convert number words eg. three hundred and forty two to numbers (342)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+requires-python = ">=3.9"
+authors = [{ name = "Akshay Nagpal" }]
+keywords = ["numbers", "convert", "words"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Source = "https://github.com/akshaynagpal/w2n"
+
+[tool.setuptools]
+packages = ["word2number"]
+
+[tool.setuptools.package-data]
+word2number = ["py.typed"]

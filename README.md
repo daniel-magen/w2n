@@ -1,21 +1,16 @@
-# Word to Number ![Build Status](https://travis-ci.org/akshaynagpal/w2n.svg?branch=master)  ![codecov](https://codecov.io/gh/akshaynagpal/w2n/branch/master/graph/badge.svg) ![rtdbadge](https://readthedocs.org/projects/w2n/badge/)
+# Word to Number
 
 This is a Python module to convert number words (eg. twenty one) to numeric digits (21).
-It works for positive numbers upto the range of 999,999,999,999 (i.e. billions)
+It works for numbers up to the trillions (999,999,999,999,999), negative numbers
+("minus five") and decimals ("two point three").
 Below is the installation, usage and other details of this module.
 
 ## Installation
 
-Please ensure that you have **updated pip** to the latest version before installing word2number.
-
-You can install the module using Python Package Index using the below command.
-
     pip install word2number
 
-Make sure you install all requirements given in requirements.txt
-```
-pip install -r requirements.txt
-```
+word2number 1.2 needs Python 3.9 or newer and has no dependencies.
+
 ## Usage
 
 First you have to import the module using the below code.
@@ -24,40 +19,36 @@ First you have to import the module using the below code.
 
 Then you can use the **word_to_num** method to convert a number-word to numeric digits, as shown below.
 ```
-print(w2n.word_to_num("two million three thousand nine hundred and eighty four"))
+>>> w2n.word_to_num("two million three thousand nine hundred and eighty four")
 2003984
-```
-```
-print(w2n.word_to_num('two point three')) 
+>>> w2n.word_to_num("twenty five hundred")
+2500
+>>> w2n.word_to_num("one trillion")
+1000000000000
+>>> w2n.word_to_num("minus five")
+-5
+>>> w2n.word_to_num("two point three")
 2.3
-```
-```
-print(w2n.word_to_num('112')) 
+>>> w2n.word_to_num("112")
 112
-```
-```
-print(w2n.word_to_num('point one')) 
-0.1
-```
-```
-print(w2n.word_to_num('one hundred thirty-five')) 
+>>> w2n.word_to_num("one hundred thirty-five")
 135
 ```
+Input that is not a number raises `ValueError`:
 ```
-print(w2n.word_to_num('million million'))
-Error: Redundant number! Please enter a valid number word (eg. two million twenty three thousand and forty nine)
-None
-```
-```
-print(w2n.word_to_num('blah'))
-Error: No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)
-None
+>>> w2n.word_to_num("million million")
+ValueError: Redundant number word! Please enter a valid number word (eg. two million twenty three thousand and forty nine)
+>>> w2n.word_to_num("blah")
+ValueError: No valid number words found! Please enter a valid number word (eg. two million twenty three thousand and forty nine)
 ```
 ## Bugs/Errors
 
-Please ensure that you have updated pip to the latest version before installing word2number.
+If you find a bug, please open an issue on [GitHub](https://github.com/akshaynagpal/w2n/issues)
+with an example input, the result you got and the result you expected.
 
-If you find any bugs/errors in the usage of above code, please raise an issue through [Github](http://github.com/akshaynagpal/w2n). If you don't know how to use Github or raise an issue through it, I suggest that you should learn it. Else, send an email to akshay2626@gmail.com with a clear example that can reproduce the issue.
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributors
 - Ben Batorsky [bpben](https://github.com/bpben)

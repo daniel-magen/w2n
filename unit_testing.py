@@ -17,6 +17,7 @@ class TestW2N(unittest.TestCase):
         self.assertEqual(w2n.word_to_num('one hundred and forty two'), 142)
         self.assertEqual(w2n.word_to_num('112'), 112)
         self.assertEqual(w2n.word_to_num('11211234'), 11211234)
+        self.assertEqual(w2n.word_to_num(' 112 '), 112)
         self.assertEqual(w2n.word_to_num('five'), 5)
         self.assertEqual(w2n.word_to_num('two million twenty three thousand and forty nine'), 2023049)
         self.assertEqual(w2n.word_to_num('two point three'), 2.3)
