@@ -1,3 +1,4 @@
+import re
 from typing import Any, Dict, List, Optional, Union
 
 
@@ -157,10 +158,11 @@ def word_to_num(number_sentence: str) -> Union[int, float]:
     if number_sentence.strip().isdigit():  # return the number if user enters a number string
         return int(number_sentence)
 
-    number_sentence = number_sentence.replace('-', ' ')
     number_sentence = number_sentence.lower()  # converting input to lowercase
 
-    split_words = number_sentence.strip().split()  # strip extra spaces and split sentence into words
+    # split into words; hyphens, commas, full stops and other punctuation
+    # only separate words, so "twenty-three." and "five thousand, six hundred" work
+    split_words = re.findall(r"[a-z]+|\d+(?:\.\d+)?", number_sentence)
 
     clean_numbers = []
     clean_decimal_numbers = []

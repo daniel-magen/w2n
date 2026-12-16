@@ -117,6 +117,17 @@ class TestW2N(unittest.TestCase):
         self.assertEqual(w2n.word_to_num("a hundred"), 100)
         self.assertEqual(w2n.word_to_num("ninety nine hundred"), 9900)
 
+    def test_punctuation(self):
+        # issues #41, #69 and #76
+        self.assertEqual(w2n.word_to_num("Twenty three."), 23)
+        self.assertEqual(w2n.word_to_num("five thousand, six hundred"), 5600)
+        self.assertEqual(w2n.word_to_num("at least five million."), 5000000)
+        self.assertEqual(w2n.word_to_num("one hundred, twenty-five!"), 125)
+        self.assertEqual(w2n.word_to_num("(forty two)"), 42)
+        self.assertEqual(w2n.word_to_num("two point five."), 2.5)
+        # a list of numbers is still not one number
+        self.assertRaises(ValueError, w2n.word_to_num, "four, seven, twelve, three")
+
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
         self.assertRaises(ValueError, w2n.word_to_num, '-')
