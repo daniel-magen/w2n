@@ -92,6 +92,17 @@ class TestW2N(unittest.TestCase):
         self.assertRaises(ValueError, w2n.word_to_num, "one trillion two trillion")
         self.assertRaises(ValueError, w2n.word_to_num, "one billion one trillion")
 
+    def test_minus_and_negative(self):
+        self.assertEqual(w2n.word_to_num("minus five"), -5)
+        self.assertEqual(w2n.word_to_num("negative twenty"), -20)
+        self.assertEqual(w2n.word_to_num("Minus two thousand and nineteen"), -2019)
+        self.assertEqual(w2n.word_to_num("negative point six"), -0.6)
+        self.assertEqual(w2n.word_to_num("minus three point one four"), -3.14)
+        self.assertEqual(w2n.word_to_num("the temperature is minus four"), -4)
+        # only a sign word before the number counts
+        self.assertEqual(w2n.word_to_num("five negative reviews"), 5)
+        self.assertRaises(ValueError, w2n.word_to_num, "minus")
+
     def test_negatives(self):
         self.assertRaises(ValueError, w2n.word_to_num, '112-')
         self.assertRaises(ValueError, w2n.word_to_num, '-')

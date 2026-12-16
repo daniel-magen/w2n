@@ -40,6 +40,8 @@ american_number_system = {
 
 scale_words = ['thousand', 'million', 'billion', 'trillion']
 
+negative_words = ['minus', 'negative']
+
 decimal_words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
 
 """
@@ -147,9 +149,12 @@ def word_to_num(number_sentence):
     clean_decimal_numbers = []
 
     # removing and, & etc.
+    sign = 1
     for word in split_words:
         if word in american_number_system:
             clean_numbers.append(word)
+        elif word in negative_words and not clean_numbers:
+            sign = -1  # "minus five", "negative two point five"
 
     # Error message if the user enters invalid input!
     if len(clean_numbers) == 0:
@@ -195,4 +200,4 @@ def word_to_num(number_sentence):
         if decimal_digits is not None:
             total_sum = float('{}.{}'.format(total_sum, decimal_digits))
 
-    return total_sum
+    return sign * total_sum
