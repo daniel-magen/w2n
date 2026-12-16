@@ -142,10 +142,12 @@ def word_to_num(number_sentence: str) -> Union[int, float]:
     if not isinstance(number_sentence, str):
         raise ValueError("Type of input is not string! Please enter a valid number word (eg. \'two million twenty three thousand and forty nine\')")
 
-    # return the number if user enters a number string, like "112", "-20" or "2,345"
-    stripped = number_sentence.strip()
-    if re.fullmatch(r"[+-]?(\d{1,3}(,\d{3})+|\d+)", stripped):
-        return int(stripped.replace(',', ''))
+    # return the number if user enters a number string, like "112", "-20",
+    # "2,345", "4.5" or "19."
+    stripped = number_sentence.strip().rstrip('.,;:!? ')
+    if re.fullmatch(r"[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?", stripped):
+        stripped = stripped.replace(',', '')
+        return float(stripped) if '.' in stripped else int(stripped)
 
     number_sentence = number_sentence.lower()  # converting input to lowercase
 
